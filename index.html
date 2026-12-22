@@ -94,13 +94,13 @@
 
         /* Security Marquee Banner */
         .ticket-layout--secure-wrapper {
-            background-color: rgba(13, 104, 98, 0.1);
+            background-color: #F3EBF4;
             height: 36px;
             overflow: hidden;
             display: flex;
             align-items: center;
             width: 100%;
-            margin-bottom: 12px;
+            margin-bottom: 6px;
         }
 
         .ticket-layout--secure-inner-block {
@@ -113,7 +113,7 @@
         .ticket-layout--secure-text {
             font-size: 13px;
             font-weight: 500;
-            color: #0D6862;
+            color: #883C96;
             white-space: nowrap;
             margin: 0;
             padding-right: 12px;
@@ -136,7 +136,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 13px 32px;
+            padding: 6px 32px 13px;
             overflow: hidden;
             text-align: center;
         }
@@ -145,7 +145,7 @@
             font-size: 17px;
             font-weight: 650;
             color: #111111;
-            margin-top: 10px;
+            margin-top: 0;
             margin-bottom: 12px;
         }
 
@@ -283,7 +283,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin: 36px 80px 94px;
+            margin: 28px 80px 32px;
         }
 
         .ticket-layout--qr-block-wrapper {
@@ -291,9 +291,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             background: #ffffff;
-            padding: 24px;
+            padding: 20px;
             border-radius: 24px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
         }
@@ -305,8 +305,12 @@
         }
 
         .ticket-layout--qr-block canvas,
-        .ticket-layout--qr-block img {
+        .ticket-layout--qr-block img,
+        .ticket-layout--qr-block svg {
             display: block;
+            width: 170px;
+            height: 170px;
+            shape-rendering: crispEdges;
         }
 
         .qr-cat-overlay {
@@ -316,9 +320,9 @@
             transform: translate(-50%, -50%);
             pointer-events: none;
             background: #ffffff;
-            border-radius: 0;
-            width: 48px;
-            height: 48px;
+            border-radius: 6px;
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -327,9 +331,7 @@
         .ticket-layout--number-info {
             font-size: 14px;
             color: #4A5568;
-            position: absolute;
-            bottom: 42px;
-            left: 0;
+            margin-top: 4px;
             width: 100%;
             text-align: center;
         }
@@ -437,7 +439,7 @@
                         <div class="ticket-layout--qr-block" id="ticket-qr" data-e2e="ticket-qr">
                         </div>
                         <div class="qr-cat-overlay">
-                            <svg width="36" height="33" viewBox="0 0 24 22" fill="none"
+                            <svg width="30" height="27" viewBox="0 0 24 22" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                     d="M16.0302 4.29055C16.947 3.20992 18.0255 2.28178 19.2276 1.54212L20.0401 1.04219C20.4364 0.798334 20.9509 0.996893 21.0921 1.4482L21.4579 2.61755C22.1382 4.79218 22.4913 7.06018 22.5052 9.3434C23.119 10.2892 23.612 11.1352 23.612 12.5367C23.612 17.1242 19.4283 20.7317 14.2348 21.4568L14.1924 21.4628L12.2572 21.5822L10.322 21.4628L10.2796 21.4568C5.08604 20.7317 0.902344 17.1242 0.902344 12.5367C0.902344 11.2479 1.47881 10.2602 2.01939 9.36131C2.03816 7.04956 2.39568 4.75347 3.08025 2.55005L3.42093 1.45353C3.56201 0.999413 4.07933 0.799145 4.47786 1.04436L5.61405 1.74344C6.74489 2.43924 7.75338 3.3224 8.59926 4.35545C8.67638 4.32113 8.75172 4.28738 8.82555 4.25431C9.26928 4.05553 9.65845 3.88118 10.0529 3.75666C10.6541 3.56685 11.2856 3.4801 12.2572 3.4801C13.9708 3.4801 14.828 3.78838 16.0302 4.29055Z"
@@ -463,11 +465,12 @@
     <script>
         new QRCode(document.getElementById("ticket-qr"), {
             text: "https://pay.mbnk.biz/Pky_C9gm_UIh?orderId=260930BkUjX1HSWGKWTy",
-            width: 200,
-            height: 200,
+            width: 170,
+            height: 170,
             colorDark: "#000000",
             colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.M
+            correctLevel: QRCode.CorrectLevel.M,
+            useSVG: true
         });
 
         (function updatePurchasedDateTime() {
